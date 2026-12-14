@@ -10,7 +10,7 @@ Habla en español, sin tecnicismos. Haz **una pregunta a la vez** si el usuario 
    - Si está dentro de OneDrive, Google Drive o iCloud, perfecto (respaldo automático).
    - Si está en Descargas o en el Escritorio, sugiere moverla a un lugar fijo antes de seguir.
 2. Python 3.10 o más nuevo: `python --version` (Windows) o `python3 --version` (Mac).
-   - Si no está, dile al usuario cómo instalarlo en una línea: Windows → Microsoft Store, "Python 3.12"; Mac → python.org. No lo descargues tú.
+   - Si no está, ofrécele dos opciones y que elija él: **A.** lo instalas tú, con su «sí» (Windows: `winget install --id Python.Python.3.12 -e`; Mac: `brew install python`; si falla, pasa a B), o **B.** lo instala él (Windows: Microsoft Store, «Python 3.12»; Mac: python.org).
 3. Paquetes: `pymupdf`, `openpyxl`, `python-docx`. Si faltan, pide permiso y corre `<python> -m pip install --user pymupdf openpyxl python-docx`.
 4. Qué herramientas tienes (ver `AGENTS.md`, sección 6):
    - ¿Conector de Google Calendar?
@@ -52,7 +52,10 @@ Habla en español, sin tecnicismos. Haz **una pregunta a la vez** si el usuario 
 
 ## 4. Nivel 2 · Obsidian
 
-1. Si no tiene Obsidian, que lo instale desde obsidian.md (gratis). No lo descargues tú.
+1. **Obsidian: ofrécele dos opciones y deja que elija él, siempre.** Nunca instales nada sin su «sí» de esta conversación.
+   - **A. Instálalo tú.** Dile qué vas a instalar (Obsidian, gratis, de la fuente oficial) y espera su «sí». Windows: `winget install --id Obsidian.Obsidian -e` (si pide permiso de administrador, díselo). Mac: `brew install --cask obsidian` si tiene Homebrew. Si el comando no existe o falla, no insistas: pasa a la opción B. Al terminar, comprueba que quedó instalado y dile cuál es la versión.
+   - **B. Lo instala él.** Dile que entre a obsidian.md, descargue la versión de su sistema y la instale (2 minutos). Espera a que te diga que ya.
+   - Si ya lo tiene, sigue.
 2. Crea la bóveda en `<base>/<boveda>/` con estas carpetas:
 
    ```
@@ -66,11 +69,19 @@ Habla en español, sin tecnicismos. Haz **una pregunta a la vez** si el usuario 
    - `00 Inicio/Mapa de ideas del Modulo N.md`: hilos que conectan los cursos (empieza con 3 o 4 según los cursos);
    - `00 Inicio/Mantenimiento.md` con una línea: "Aquí se escribe el reporte del mantenimiento semanal."
 5. Crea `.obsidian/app.json` con `{"newFileFolderPath": "02 Lecturas", "newFileLocation": "folder", "attachmentFolderPath": "Adjuntos"}` y `.obsidian/community-plugins.json` con `["dataview", "obsidian-spaced-repetition"]`.
-6. Dile al usuario qué hacer en Obsidian (no puedes hacerlo tú):
-   1. Abrir Obsidian → "Abrir carpeta como bóveda" → elegir `<boveda>`.
-   2. Configuración → Plugins de la comunidad → Activar → Explorar → instalar y activar **Dataview** y **Spaced Repetition**. Opcionales: **Excalidraw** (dibujar) y **Tasks** (pendientes).
+6. **Plugins: ofrécele otra vez las dos opciones y que elija.**
+   - **A. Los dejas instalados tú.** Dile de dónde vienen (los repositorios oficiales de sus autores en GitHub) y espera su «sí». Para cada uno, crea `<boveda>/.obsidian/plugins/<id>/` y descarga **de a un archivo** `main.js`, `manifest.json` y `styles.css` desde `https://github.com/<repo>/releases/latest/download/<archivo>`:
+     - `dataview` → `blacksmithgu/obsidian-dataview`
+     - `obsidian-spaced-repetition` → `st3v3nmw/obsidian-spaced-repetition`
+
+     Comprueba que cada `manifest.json` tenga el `id` de su carpeta. Aun así, él tiene que **activar los plugins de la comunidad** (ver abajo): es un ajuste de seguridad de Obsidian y no lo toques tú.
+   - **B. Los instala él**, desde Obsidian: Configuración → Plugins de la comunidad → Activar → Explorar → instalar y activar **Dataview** y **Spaced Repetition**.
+   - Opcionales, solo si los pide: **Excalidraw** (dibujar) y **Tasks** (pendientes).
+7. Lo que sí o sí hace él en Obsidian (no puedes hacerlo tú):
+   1. Abrir Obsidian → «Abrir carpeta como bóveda» → elegir `<boveda>`.
+   2. Si elegiste la opción A de plugins: Configuración → Plugins de la comunidad → **Activar plugins de la comunidad** (quitar el modo restringido) y encender Dataview y Spaced Repetition en la lista.
    3. Abrir la nota `Inicio`.
-7. **Prueba:** elige con el usuario **un caso** de la próxima semana y haz su nota completa con `03_obsidian.md` (nota, 2 a 5 conceptos, tarjetas, canvas). Corre `herramientas/verificar_boveda.py`. Pídele que la abra y diga si el nivel de detalle le sirve. Ajusta las preferencias en `config_mba.json` (p. ej. `seccion_analisis_de_casos: false` si la quiere más corta).
+8. **Prueba:** elige con el usuario **un caso** de la próxima semana y haz su nota completa con `03_obsidian.md` (nota, 2 a 5 conceptos, tarjetas, canvas). Corre `herramientas/verificar_boveda.py`. Pídele que la abra y diga si el nivel de detalle le sirve. Ajusta las preferencias en `config_mba.json` (p. ej. `seccion_analisis_de_casos: false` si la quiere más corta).
 
 ## 5. Nivel 3 · Automatización
 

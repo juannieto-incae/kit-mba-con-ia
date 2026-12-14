@@ -38,7 +38,7 @@ Marca lo que ya tienes:
   - **ChatGPT** (Plus o superior), con la app **Codex**.
 - [ ] **Tu horario de clases en Google Calendar.** Si no lo tienes ahí, el asistente lo saca de los programas de los cursos.
 - [ ] **Canvas abierto en tu navegador, con la sesión iniciada.** Opcional: si tu asistente no puede usar el navegador, tú bajas los PDF a una carpeta y él hace el resto.
-- [ ] **Obsidian** (gratis, en obsidian.md), solo para el nivel 2.
+- [ ] **Obsidian** (gratis, en obsidian.md), solo para el nivel 2. Si prefieres, tu asistente lo instala por ti (te pregunta antes); tú eliges.
 - [ ] **Python.** Si no lo tienes, el asistente te dice cómo instalarlo en un paso.
 
 Funciona en **Windows y Mac**. Está probado con **Claude Code** y con **Codex** (instalación, plan y notas). Las tareas automáticas de Codex todavía no se han probado: si algo falla, avísale a quien te pasó el kit.
