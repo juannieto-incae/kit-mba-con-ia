@@ -25,11 +25,12 @@ Habla en español, sin tecnicismos. Haz **una pregunta a la vez** si el usuario 
 2. "¿Cómo se llama el calendario donde están tus clases?" Con el conector, lista los calendarios y propón el que tenga eventos de clases (título con el nombre del curso y sesión). Sin conector, ofrece las opciones 2 y 3 de la tabla de `AGENTS.md`.
 3. "¿Quieres que baje las lecturas de Canvas por ti o prefieres bajarlas tú a la carpeta `Descargas MBA`?" Explica en una línea qué necesita cada opción (navegador abierto con la sesión iniciada, o nada).
 4. "¿Usas Obsidian?" Si no, explica en dos líneas qué es (una app gratis de notas enlazadas, los archivos quedan en tu computadora) y si quiere el nivel 2.
-5. Preferencias del plan (ofrece los valores por defecto y que diga "ok"): máximo ~40 páginas de casos por noche, cada lectura la noche anterior a su clase (las del lunes, el domingo), casos primero y notas técnicas si hay tiempo.
+5. **Si no hay calendario ni programas** (modo manual): pide, curso por curso, los días y horas de clase de la próxima semana, el número de sesión y sus lecturas. El usuario puede pegar el programa del curso o mandar una foto; no le pidas que escriba una tabla.
+6. Preferencias del plan (ofrece los valores por defecto y que diga "ok"): máximo ~40 páginas de casos por noche, cada lectura la noche anterior a su clase (las del lunes, el domingo), casos primero y notas técnicas si hay tiempo.
 
 ## 3. Nivel 1 · Carpetas y plan semanal
 
-1. Copia `config_mba.ejemplo.json` como `config_mba.json` y llénalo. Borra los campos que no apliquen; no dejes valores entre `< >`.
+1. Copia `config_mba.ejemplo.json` como `config_mba.json` y llénalo. Borra los campos que no apliquen (p. ej., en modo manual, `canvas_id` y el `id` del calendario); no dejes valores entre `< >`. Escríbelo tú con Python (`json.dump`), así las rutas de Windows quedan bien escapadas; el usuario no tiene que editarlo a mano.
    - `slug` de cada curso: el nombre corto en minúsculas, sin tildes, con guiones.
    - `canvas_id`: con acceso a Canvas, de `/api/v1/courses?enrollment_state=active`.
 2. Crea `Descargas MBA/`, `Planes semanales/`, `<Modulo N>/_Duplicados/` y, por curso, `<carpeta_modulo>/<nombre>/00_Programa/`, donde `<nombre>` es el **nombre completo** del curso en `config_mba.json` (no el `corto`).

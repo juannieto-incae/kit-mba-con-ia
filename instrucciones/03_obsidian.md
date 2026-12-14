@@ -29,7 +29,7 @@
 
 1. Si ya hay notas en la bóveda, **lee una del mismo tipo** para copiar el estilo. Si no, usa `99 Plantillas/Lectura.md`.
 2. Lista `03 Conceptos/` y `02 Lecturas/` para reutilizar lo que existe y no crear duplicados ni sinónimos.
-3. Extrae el texto **completo** con PyMuPDF (`fitz`) a la carpeta temporal y léelo entero. Los `.docx` se leen con `python-docx`. No inventes datos.
+3. Extrae el texto **completo** con PyMuPDF (`import pymupdf`) a la carpeta temporal y léelo entero. Los `.docx` se leen con `python-docx`. No inventes datos.
 4. **En los casos, junta las preguntas oficiales**, en este orden:
    1. **Canvas** (si hay acceso): en el módulo de la sesión, las páginas (`/api/v1/courses/<id>/pages/<page_url>`) tipo "Preguntas Caso X" o la página de la sesión con una sección "Preguntas", y las tareas (`/assignments`) de esa sesión. Si viene la versión en inglés debajo, usa la española.
    2. **El texto del caso:** una sección al final ("Preguntas para discusión", "Preguntas guía").
@@ -107,7 +107,7 @@
 
 ### Paso 7 · Conectar
 
-1. **Nota del curso** (`01 Cursos/<Corto>/<Corto>.md`), en `## Mapa del curso`: la fila de la sesión con los `[[enlaces]]` y el canvas. Si no hay fila, agrégala.
+1. **Nota del curso** (`01 Cursos/<Corto>/<Corto>.md`), en `## Mapa del curso`: la fila de la sesión con los `[[enlaces]]` y el canvas. Si no hay fila, agrégala. Una sesión sin lectura lleva «Sin lectura asignada» y «—» en Canvas. En el encabezado de la nota quita «Profesor» si no lo sabes.
 2. **`00 Inicio/Mapa de ideas del Modulo N.md`:** si la lectura conecta con otro curso, agrega una viñeta concreta en el hilo que corresponda (p. ej. "Caso A ↔ Caso B: marca propia").
 3. **`00 Inicio/Inicio.md`:** agrega el canvas nuevo a la línea "Canvas de casos", bajo su curso.
 4. **Diario de esa fecha, si ya existe:** en la tabla de clases, cambia el título en texto plano por `[[Nota]]` y pon el canvas. En "Conceptos del día", agrega los conceptos.
@@ -125,7 +125,7 @@
 2. Ruta: `05 Diario/Semana <lunes>/<AAAA-MM-DD>.md`, donde `<lunes>` es el lunes de esa semana. **Si ya existe, no lo toques.**
 3. Créalo desde `99 Plantillas/Clase del día.md`:
    - Frontmatter: `tipo: diario`, `fecha`, `tags: [diario]`.
-   - Título `# <Día de la semana> <D> de <mes> de <AAAA>` en español.
+   - Título `# Clases del <día de la semana> <D> de <mes> de <AAAA>`, en español (p. ej. `# Clases del lunes 11 de enero de 2027`).
    - Línea `[[Inicio]] · Plan: [Plan semana …](<file:///…xlsx>)`.
    - `## Clases`: tabla `Hora | Curso | Sesión | Lecturas | Canvas`, una fila por clase. Lecturas con `[[Nota]]` si existe, "(caso)" / "(nota)", y "—" si no hay.
    - `## Lecturas de hoy`: el bloque de Dataview de la plantilla, sin cambios.

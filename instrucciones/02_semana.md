@@ -55,7 +55,7 @@ Según `canvas.acceso`:
 
 1. Busca PDF sueltos en `Descargas MBA/` y en la raíz de la carpeta del módulo.
 2. Identifica cada uno abriendo el PDF con PyMuPDF (título, código del caso, primera página) y crúzalo con el Excel y los programas.
-3. **Renombra** los que llegan con un código adelante: `<Título> (<Fuente> <código>-<idioma>).pdf`. Fuente: `HBS`, `HBR`, el nombre de la escuela, etc. Idioma: `SPA`, `ENG`. El título sale de `doc.metadata['title']` o de la primera página.
+3. **Renombra** los que llegan con un código adelante: `<Título> (<Fuente> <código>-<idioma>).pdf`. Fuente: `HBS`, `HBR`, el nombre de la escuela, etc. Idioma: `SPA`, `ENG`. El título sale de `doc.metadata['title']` o de la primera página. Quita los signos `¿ ? ¡ !` y los caracteres inválidos (`\ / : * " < > |`). Si la lectura no trae fuente ni código, el nombre es solo el título.
 4. **Muévelo** a `<carpeta_modulo>/<nombre>/<NN> Sesión <N>/`, o a `<NN> Sesiones <A>-<B>/` si la lectura es de una sesión compartida. `<nombre>` es el nombre completo del curso en `config_mba.json`. Crea la carpeta si no existe. `NN` es el primer número de la sesión con dos dígitos.
    - Si hay versión en español y en inglés, las dos van a la misma carpeta.
    - Los duplicados (mismo contenido) van a `<carpeta_modulo>/_Duplicados/`. **Nunca borres.**
@@ -75,7 +75,8 @@ Según `canvas.acceso`:
    - Máximo `max_paginas_casos_por_noche` (~40) de casos por noche. Si un día se pasa, adelanta casos a noches más livianas y márcalos "1 Caso (adelanto)".
    - Las notas técnicas van a las noches con menos casos, siempre antes de su clase.
    - Las que faltan descargar entran con "(FALTA DESCARGAR)".
-   - Abajo, un resumen por noche con fórmulas `SUMIFS` (casos / notas / total).
+   - Usa las columnas de la plantilla. «Cuándo leer» y «Para la clase del» van como día corto y número (`Dom 10`, `Lun 11`); Prioridad, `1 Caso` o `2 Nota técnica`.
+   - Abajo, un resumen por noche con fórmulas `SUMIFS` sobre «Cuándo leer» (páginas de casos / de notas / total).
 4. Recomienda hojear los anexos y leer a fondo solo los que se necesiten.
 
 ### Paso 6 · Respuesta

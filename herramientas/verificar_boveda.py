@@ -146,9 +146,12 @@ def verificar(mantenimiento=False, corregir=False):
             fm = {}
         fm = fm or {}
         limpio, mermaids = sin_bloques_codigo(cuerpo)
+        fm_texto = texto[:len(texto) - len(cuerpo)] if fm else ""
+        if re.search(r"\[\[CURSO( \d)?\]\]|\{\{(title|date)", texto):
+            problemas.append(f"PLANTILLA sin llenar (CURSO o {{{{title}}}}): {rel}")
 
         # enlaces [[...]]
-        for m in RE_LINK.finditer(limpio):
+        for m in list(RE_LINK.finditer(fm_texto)) + list(RE_LINK.finditer(limpio)):
             destino = m.group(1).strip().rstrip("\\")
             clave = os.path.basename(destino).lower()
             if clave.endswith(".md"):
