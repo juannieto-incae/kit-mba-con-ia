@@ -12,7 +12,7 @@ La semana objetivo es la **próxima semana de clases**: de lunes a viernes despu
 
 1. Lee las clases de esa semana según la fuente de `calendario.fuente`:
    - **Conector de Google Calendar:** los eventos del calendario `calendario.nombre`, de lunes a viernes (o sábado, si hay clases). Usa la zona horaria de `config_mba.json`.
-   - **ICS:** descarga la URL de la variable de entorno `MBA_CALENDARIO_ICS` a la carpeta temporal y lee los `VEVENT` con Python. Nunca escribas esa URL en un archivo: es privada.
+   - **ICS:** descarga la URL de la variable de entorno `MBA_CALENDARIO_ICS` a `_tmp/` y lee los `VEVENT` con Python. Nunca escribas esa URL en un archivo: es privada.
    - **Manual:** usa los programas de `00_Programa/` y pide al usuario que confirme días y horas.
 2. **Una clase** es un evento cuyo título o descripción trae el nombre de un curso de `config_mba.json`. Saca de él el curso, el número de sesión y la hora.
 3. **Excluye** los eventos que contengan algo de `preferencias.excluir_eventos_que_contengan` (p. ej. "GRUPO") y los que no sean de un curso: charlas, eventos de otras promociones. Menciónalos al final como "otros eventos de la semana".
@@ -67,8 +67,8 @@ Según `canvas.acceso`:
 
 ### Paso 5 · Completar el Excel y armar el plan
 
-1. Respaldo del Excel en la carpeta temporal. Edita con `openpyxl` sin pisar fórmulas ni formatos. Si está bloqueado, no lo edites: anota los cambios en la respuesta.
-2. En Semana y en "Todas las lecturas": llena Pág. y Anex. y la columna Descargada: `Sí`, `Falta` (relleno rojo claro), `N/A` u `Omitida`.
+1. Respaldo del Excel en `_tmp/`. Edita con `openpyxl` sin pisar fórmulas ni formatos. Si está bloqueado, no lo edites: anota los cambios en la respuesta.
+2. **La columna Total ya trae fórmula en cada fila de la plantilla: nunca escribas en ella** (ni `None`). Llena las filas desde la 4 hacia abajo sin saltarte filas. En Semana y en "Todas las lecturas": llena Pág. y Anex. y la columna Descargada: `Sí`, `Falta` (relleno rojo claro), `N/A` u `Omitida`.
 3. **Plan de lectura.** Si la hoja ya existe, **no la reemplaces**: agrega lo nuevo y actualiza páginas. Nunca cambies "Cuándo leer", "Hecho" ni el orden que puso el usuario. Si no existe, créala con estas reglas (de `preferencias`):
    - **Prioridad 1: casos, siempre** (relleno celeste). Prioridad 2: notas técnicas, si hay tiempo.
    - Cada lectura se lee **la noche anterior** a su clase. Las del lunes, el domingo.
@@ -76,7 +76,7 @@ Según `canvas.acceso`:
    - Las notas técnicas van a las noches con menos casos, siempre antes de su clase.
    - Las que faltan descargar entran con "(FALTA DESCARGAR)".
    - Usa las columnas de la plantilla. «Cuándo leer» y «Para la clase del» van como día corto y número (`Dom 10`, `Lun 11`); Prioridad, `1 Caso` o `2 Nota técnica`.
-   - Abajo, un resumen por noche con fórmulas `SUMIFS` sobre «Cuándo leer» (páginas de casos / de notas / total).
+   - El resumen por noche va **debajo de la nota al pie (desde la fila 33)**, no en las filas de lecturas: fórmulas `SUMIFS` sobre «Cuándo leer» (páginas de casos / de notas / total).
 4. Recomienda hojear los anexos y leer a fondo solo los que se necesiten.
 
 ### Paso 6 · Respuesta

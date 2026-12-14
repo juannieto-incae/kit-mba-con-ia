@@ -20,5 +20,5 @@ La guía completa, sin tecnicismos, está en **[LEEME_PRIMERO.md](LEEME_PRIMERO.
 ## Importante
 
 - **No subas tus lecturas ni tus notas a GitHub.** Los casos son de uso personal. Si clonas este repo para usarlo, el `.gitignore` ya deja fuera tus PDF, tu Excel, tu bóveda y tu configuración; aun así, no hagas `push` de tu carpeta.
-- Probado con Claude Code. Codex usa las mismas instrucciones y debería funcionar igual, pero todavía no se ha probado a fondo: si algo falla, abre un *issue*.
+- Probado con Claude Code y con Codex (instalación, plan semanal y notas de Obsidian). Las automatizaciones de la app de Codex todavía no se han probado: si algo falla, abre un *issue*.
 - La IA se puede equivocar: las notas son una guía para preparar la discusión. Úsalo para preparar y repasar, y respeta la política de integridad académica de tu escuela.

@@ -29,7 +29,7 @@
 
 1. Si ya hay notas en la bóveda, **lee una del mismo tipo** para copiar el estilo. Si no, usa `99 Plantillas/Lectura.md`.
 2. Lista `03 Conceptos/` y `02 Lecturas/` para reutilizar lo que existe y no crear duplicados ni sinónimos.
-3. Extrae el texto **completo** con PyMuPDF (`import pymupdf`) a la carpeta temporal y léelo entero. Los `.docx` se leen con `python-docx`. No inventes datos.
+3. Extrae el texto **completo** con PyMuPDF (`import pymupdf`) a `_tmp/` y léelo entero. Los `.docx` se leen con `python-docx`. No inventes datos.
 4. **En los casos, junta las preguntas oficiales**, en este orden:
    1. **Canvas** (si hay acceso): en el módulo de la sesión, las páginas (`/api/v1/courses/<id>/pages/<page_url>`) tipo "Preguntas Caso X" o la página de la sesión con una sección "Preguntas", y las tareas (`/assignments`) de esa sesión. Si viene la versión en inglés debajo, usa la española.
    2. **El texto del caso:** una sección al final ("Preguntas para discusión", "Preguntas guía").
@@ -54,7 +54,7 @@
 | `estado` | `pendiente`, o `leída` si Hecho = Sí |
 | `notas_tecnicas` | en casos: lista de `"[[...]]"` |
 | `casos` | en notas técnicas: lista de `"[[...]]"` |
-| `canvas` | en casos: `"[[Canvas - <Corto>.canvas]]"` |
+| `canvas` | en casos: `"[[Canvas - <nombre corto del caso>.canvas]]"`, p. ej. `Canvas - Cafetal Andino.canvas` (el del caso, **no** el del curso) |
 | `preguntas_caso` | en casos: la fuente |
 | `aliases` | otros títulos y nombres cortos |
 | `tags` | `lectura` y además `caso` o `nota-tecnica` |
@@ -97,7 +97,7 @@
 
 ### Paso 5 · Canvas (solo casos)
 
-1. Escribe un spec JSON en la carpeta temporal con el formato del encabezado de `herramientas/crear_canvas.py`: las notas técnicas, 4 a 6 filas concepto → evidencia del caso (con cifras), la decisión del protagonista, 3 o 4 preguntas guía y el caso.
+1. Escribe un spec JSON en `_tmp/` con `"archivo": "Canvas - <nombre corto del caso>.canvas"` (el mismo del campo `canvas` de la nota), con el formato del encabezado de `herramientas/crear_canvas.py`: las notas técnicas, 4 a 6 filas concepto → evidencia del caso (con cifras), la decisión del protagonista, 3 o 4 preguntas guía y el caso.
 2. Corre `<py> herramientas/crear_canvas.py <spec.json>`. No sobrescribe un canvas existente. Si dice ERROR, corrige el spec.
 
 ### Paso 6 · Apuntes del usuario (`.docx`)
@@ -122,7 +122,7 @@
 ## B. Diario del próximo día de clases (cada noche)
 
 1. El próximo día de clases es la primera fecha después de hoy que tiene clases en los planes (salta fines de semana, feriados y recesos). Si no hay ninguno en los próximos 10 días, no crees diario y dilo.
-2. Ruta: `05 Diario/Semana <lunes>/<AAAA-MM-DD>.md`, donde `<lunes>` es el lunes de esa semana. **Si ya existe, no lo toques.**
+2. Ruta: `05 Diario/Semana <lunes>/<AAAA-MM-DD>.md`, donde `<lunes>` es la fecha del lunes de esa semana en formato `AAAA-MM-DD` (p. ej. `05 Diario/Semana 2027-01-11/2027-01-12.md`). **Si ya existe, no lo toques.**
 3. Créalo desde `99 Plantillas/Clase del día.md`:
    - Frontmatter: `tipo: diario`, `fecha`, `tags: [diario]`.
    - Título `# Clases del <día de la semana> <D> de <mes> de <AAAA>`, en español (p. ej. `# Clases del lunes 11 de enero de 2027`).

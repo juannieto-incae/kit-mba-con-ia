@@ -38,7 +38,7 @@
 ## Opción 2 · Programador del sistema operativo
 
 Si la app no tiene tareas programadas, o el usuario prefiere que corran con la app cerrada:
-- **Windows:** Programador de tareas, una tarea por fila, que ejecute `claude -p "<prompt>"` o `codex exec "<prompt>"` con la carpeta de inicio = `<base>`.
+- **Windows:** Programador de tareas, una tarea por fila, que ejecute `claude -p "<prompt>"` o `codex exec -s workspace-write -C "<base>" "<prompt>"`. `codex exec` rechaza solo cualquier pedido de permiso: por eso todo (también los temporales, en `_tmp/`) debe quedar dentro de `<base>`.
 - **Mac:** `launchd` (o `cron`) con el mismo comando.
 
 Antes de crearlas, muéstrale al usuario el comando exacto y qué permisos le da, y espera su "sí". Dale los permisos mínimos que necesite (esta carpeta, Python), nunca acceso total al disco.

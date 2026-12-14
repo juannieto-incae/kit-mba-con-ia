@@ -41,7 +41,7 @@ Marca lo que ya tienes:
 - [ ] **Obsidian** (gratis, en obsidian.md), solo para el nivel 2.
 - [ ] **Python.** Si no lo tienes, el asistente te dice cómo instalarlo en un paso.
 
-Funciona en **Windows y Mac**. Está probado con **Claude Code**; Codex usa las mismas instrucciones y debería funcionar igual, pero todavía no se ha probado a fondo. Si algo falla, avísale a quien te pasó el kit.
+Funciona en **Windows y Mac**. Está probado con **Claude Code** y con **Codex** (instalación, plan y notas). Las tareas automáticas de Codex todavía no se han probado: si algo falla, avísale a quien te pasó el kit.
 
 ---
 
