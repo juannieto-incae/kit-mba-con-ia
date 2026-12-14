@@ -1,0 +1,97 @@
+# 01 · Instalación guiada
+
+Objetivo: dejar el sistema funcionando con **una lectura de prueba** en menos de una hora, preguntando lo mínimo. Avanza nivel por nivel y pregunta antes de pasar al siguiente: el usuario puede quedarse en el nivel 1 o 2.
+
+Habla en español, sin tecnicismos. Haz **una pregunta a la vez** si el usuario parece perdido; si va rápido, junta varias.
+
+## 1. Revisar el equipo (sin preguntar)
+
+1. Sistema operativo y carpeta actual. Esta carpeta (la del kit) será la carpeta del MBA.
+   - Si está dentro de OneDrive, Google Drive o iCloud, perfecto (respaldo automático).
+   - Si está en Descargas o en el Escritorio, sugiere moverla a un lugar fijo antes de seguir.
+2. Python 3.10 o más nuevo: `python --version` (Windows) o `python3 --version` (Mac).
+   - Si no está, dile al usuario cómo instalarlo en una línea: Windows → Microsoft Store, "Python 3.12"; Mac → python.org. No lo descargues tú.
+3. Paquetes: `pymupdf`, `openpyxl`, `python-docx`. Si faltan, pide permiso y corre `<python> -m pip install --user pymupdf openpyxl python-docx`.
+4. Qué herramientas tienes (ver `AGENTS.md`, sección 6):
+   - ¿Conector de Google Calendar?
+   - ¿Navegador con la sesión del usuario (Claude in Chrome, navegador de Codex o MCP de navegador)?
+   - ¿Tareas programadas o Automatizaciones?
+
+   Anota lo que encontraste; lo usarás en los pasos siguientes.
+
+## 2. Preguntas al usuario (lo mínimo)
+
+1. "¿En qué módulo vas y qué cursos tienes?" Si hay conector de calendario o acceso a Canvas, **no preguntes**: búscalos tú y pide que confirme la lista.
+2. "¿Cómo se llama el calendario donde están tus clases?" Con el conector, lista los calendarios y propón el que tenga eventos de clases (título con el nombre del curso y sesión). Sin conector, ofrece las opciones 2 y 3 de la tabla de `AGENTS.md`.
+3. "¿Quieres que baje las lecturas de Canvas por ti o prefieres bajarlas tú a la carpeta `Descargas MBA`?" Explica en una línea qué necesita cada opción (navegador abierto con la sesión iniciada, o nada).
+4. "¿Usas Obsidian?" Si no, explica en dos líneas qué es (una app gratis de notas enlazadas, los archivos quedan en tu computadora) y si quiere el nivel 2.
+5. Preferencias del plan (ofrece los valores por defecto y que diga "ok"): máximo ~40 páginas de casos por noche, cada lectura la noche anterior a su clase (las del lunes, el domingo), casos primero y notas técnicas si hay tiempo.
+
+## 3. Nivel 1 · Carpetas y plan semanal
+
+1. Copia `config_mba.ejemplo.json` como `config_mba.json` y llénalo. Borra los campos que no apliquen; no dejes valores entre `< >`.
+   - `slug` de cada curso: el nombre corto en minúsculas, sin tildes, con guiones.
+   - `canvas_id`: con acceso a Canvas, de `/api/v1/courses?enrollment_state=active`.
+2. Crea `Descargas MBA/`, `Planes semanales/`, `<Modulo N>/_Duplicados/` y, por curso, `<carpeta_modulo>/<nombre>/00_Programa/`, donde `<nombre>` es el **nombre completo** del curso en `config_mba.json` (no el `corto`).
+3. Pide al usuario (o baja de Canvas) el programa de cada curso a `00_Programa/`. Es lo que dice qué lectura va en cada sesión.
+4. Crea `estado.md`:
+
+   ```markdown
+   # Estado del sistema
+
+   | Tarea | Última corrida | Resultado | Acción del usuario |
+   |---|---|---|---|
+   | Preparar semana | — | — | — |
+   | Revisión diaria | — | — | — |
+   | Obsidian (noche) | — | — | — |
+   | Mantenimiento | — | — | — |
+   ```
+
+5. **Prueba:** corre `instrucciones/02_semana.md` para la próxima semana de clases. Muéstrale al usuario el plan por noche y abre con él el Excel. Pregunta si el formato le sirve antes de seguir.
+
+## 4. Nivel 2 · Obsidian
+
+1. Si no tiene Obsidian, que lo instale desde obsidian.md (gratis). No lo descargues tú.
+2. Crea la bóveda en `<base>/<boveda>/` con estas carpetas:
+
+   ```
+   00 Inicio/  01 Cursos/  02 Lecturas/  03 Conceptos/  04 Mapas/  05 Diario/  06 Semanas/  99 Plantillas/  Adjuntos/
+   ```
+
+3. Copia a `99 Plantillas/` los archivos de `plantillas/obsidian/` (`Lectura.md`, `Concepto.md`, `Clase del día.md`, `Curso.md`).
+4. Crea:
+   - `00 Inicio/Inicio.md` desde `plantillas/obsidian/Inicio.md` (panel con consultas de Dataview). Cambia `[[CURSO 1]]`… por los nombres `corto` de los cursos y `Modulo 1` por el módulo actual.
+   - una nota por curso, `01 Cursos/<Corto>/<Corto>.md`, desde `Curso.md`, con su mapa de sesiones según el programa;
+   - `00 Inicio/Mapa de ideas del Modulo N.md`: hilos que conectan los cursos (empieza con 3 o 4 según los cursos);
+   - `00 Inicio/Mantenimiento.md` con una línea: "Aquí se escribe el reporte del mantenimiento semanal."
+5. Crea `.obsidian/app.json` con `{"newFileFolderPath": "02 Lecturas", "newFileLocation": "folder", "attachmentFolderPath": "Adjuntos"}` y `.obsidian/community-plugins.json` con `["dataview", "obsidian-spaced-repetition"]`.
+6. Dile al usuario qué hacer en Obsidian (no puedes hacerlo tú):
+   1. Abrir Obsidian → "Abrir carpeta como bóveda" → elegir `<boveda>`.
+   2. Configuración → Plugins de la comunidad → Activar → Explorar → instalar y activar **Dataview** y **Spaced Repetition**. Opcionales: **Excalidraw** (dibujar) y **Tasks** (pendientes).
+   3. Abrir la nota `Inicio`.
+7. **Prueba:** elige con el usuario **un caso** de la próxima semana y haz su nota completa con `03_obsidian.md` (nota, 2 a 5 conceptos, tarjetas, canvas). Corre `herramientas/verificar_boveda.py`. Pídele que la abra y diga si el nivel de detalle le sirve. Ajusta las preferencias en `config_mba.json` (p. ej. `seccion_analisis_de_casos: false` si la quiere más corta).
+
+## 5. Nivel 3 · Automatización
+
+Sigue `instrucciones/04_automatizacion.md`. Antes de programar nada, corre cada tarea una vez a mano con el usuario mirando.
+
+## 6. Nivel 4 · Extras
+
+Solo si el usuario los pide. Ver `instrucciones/05_extras.md`.
+
+## 7. Cambio de módulo
+
+Cuando el calendario o Canvas traen cursos que no están en `config_mba.json`:
+1. Crea la carpeta `Modulo N` con su `_Duplicados/`.
+2. Agrega cada curso nuevo a `config_mba.json` (todos los campos) y actualiza `modulo_actual`.
+3. Los cursos que siguen del módulo anterior **no se mudan**: conservan su `carpeta_modulo`.
+4. En Obsidian: nota del curso, enlace en `Inicio.md` y `Mapa de ideas del Modulo N.md`.
+5. En receso (semanas sin clases), las tareas terminan sin hacer nada y lo dicen en una línea.
+
+## 8. Al terminar la instalación
+
+Resume al usuario, sin tecnicismos:
+- qué quedó listo (niveles);
+- qué frases puede decirte (tabla de `AGENTS.md`, sección 4, en lenguaje simple);
+- qué tiene que hacer él cada semana (normalmente: nada, o bajar a mano los casos que Canvas no deja bajar);
+- dónde mirar si algo falla: `estado.md`.

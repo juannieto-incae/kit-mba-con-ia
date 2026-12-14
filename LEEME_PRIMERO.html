@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit MBA con IA</title>
+<meta name="claude:search" content="Guía en español para instalar un asistente de estudio de MBA con Claude Code o Codex. Explica qué hace cada semana, qué se necesita, la instalación en seis pasos, frases útiles y reglas de uso. Página tipo documento con un flujo semanal en bandas rojo bermellón y tablas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f3eeeb);--mute:light-dark(#555,#b9aea8);--red:#ff4a1c;--line:light-dark(#e3e0de,#3a2c26);--soft:light-dark(#fff3ef,#22150f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(40px,7vw,76px)}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:18px;margin:1.4em 0 .3em}
+p,li{max-width:70ch}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+code{font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.hero{background:var(--red);color:#120d0b}
+.hero p{font-size:clamp(18px,2.2vw,22px);max-width:46ch;margin:0}
+.hero .lead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:clamp(28px,4vw,48px);background:#120d0b;border:2px solid #120d0b}
+.flow div{background:var(--red);padding:18px 16px 20px}
+.flow b{display:block;font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-size:clamp(24px,3vw,34px);line-height:1}
+.flow span{display:block;font-size:14px;font-weight:600;margin:4px 0 10px;opacity:.8}
+.flow p{font-size:15.5px;margin:0}
+.nav{display:flex;gap:18px;overflow-x:auto;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px;white-space:nowrap;position:sticky;top:0;background:var(--bg);z-index:2}
+.nav a{flex:none;text-decoration:none}
+.nav a:hover{color:var(--red)}
+section+section{border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mute);font-weight:600}
+.lvl td:first-child{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-size:24px;color:var(--red);width:2.2em}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 22px 58px;max-width:none}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:-4px;font:800 38px/1 "Sofia Sans Condensed","Arial Narrow",sans-serif;color:var(--red)}
+ul.check{list-style:none;padding:0}
+ul.check li{padding-left:30px;position:relative;margin:.5em 0}
+ul.check li::before{content:"";position:absolute;left:0;top:.3em;width:16px;height:16px;border:2px solid var(--red);border-radius:3px}
+.say{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--soft);border-left:4px solid var(--red);padding:12px 14px;margin:10px 0}
+.say code{background:none;font-size:18px;font-weight:600;padding:0}
+button{font:600 15px "Instrument Sans",sans-serif;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tip{background:var(--soft);padding:14px 16px;border-radius:6px;max-width:70ch}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
+.rules div{border-top:3px solid var(--ink);padding-top:10px}
+.rules b{display:block;margin-bottom:4px}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details p{margin:.5em 0 0}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:760px){.hero .lead,.cols{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero band">
+<div class="wrap">
+<div class="lead">
+<h1>Tu asistente de estudio para el MBA</h1>
+<p>Una carpeta que convierte a Claude Code o a Codex en alguien que ordena tus lecturas, te arma el plan de cada noche y te prepara notas para clase. Se instala conversando, sin programar.</p>
+</div>
+<div class="flow" aria-label="Qué hace el asistente en una semana">
+<div><b>Sábado</b><span>Prepara la semana</span><p>Baja las lecturas de Canvas, las ordena por curso y sesión, cuenta páginas y arma el plan por noche en Excel.</p></div>
+<div><b>Mediodía</b><span>Revisa cambios</span><p>Si un profesor subió algo o movió una clase, corrige el plan.</p></div>
+<div><b>Noche</b><span>Notas de estudio</span><p>Ideas clave, mapa, preguntas del caso con pistas y tarjetas de repaso, más la página de mañana.</p></div>
+<div><b>Tú</b><span>Lees y repasas</span><p>Vas a clase con el caso preparado, anotas tus ideas y repasas las tarjetas.</p></div>
+</div>
+</div>
+</header>
+
+<nav class="nav" aria-label="Secciones">
+<a href="#niveles">Niveles</a><a href="#necesitas">Qué necesitas</a><a href="#instalar">Instalación</a><a href="#semana">Tu semana</a><a href="#frases">Frases</a><a href="#reglas">Reglas</a><a href="#consumo">Consumo</a><a href="#preguntas">Preguntas</a><a href="#carpeta">La carpeta</a>
+</nav>
+
+<main>
+<section class="band" id="niveles"><div class="wrap">
+<h2>Eliges hasta dónde llegar</h2>
+<p>Cada nivel funciona solo. Puedes empezar por el primero y subir cuando quieras.</p>
+<div class="scroll"><table class="lvl stack">
+<thead><tr><th>Nivel</th><th>Qué obtienes</th><th>Qué necesitas</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><b>Orden y plan.</b> Lecturas ordenadas por curso y sesión, páginas contadas, plan por noche en Excel (casos primero, máximo ~40 páginas de casos por noche).</td><td>Claude Code o Codex</td></tr>
+<tr><td>2</td><td><b>Notas de estudio.</b> Una nota por lectura, conceptos conectados entre cursos, tarjetas de repaso y una página por día de clase.</td><td>Lo anterior + Obsidian (gratis)</td></tr>
+<tr><td>3</td><td><b>Piloto automático.</b> Todo lo anterior corre solo a sus horas.</td><td>La computadora prendida y la app abierta</td></tr>
+<tr><td>4</td><td><b>Extras.</b> PDF resaltados por colores, audio de las lecturas, notas en el celular.</td><td>Según el extra</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="necesitas"><div class="wrap cols">
+<div>
+<h2>Qué necesitas antes de empezar</h2>
+<p>Funciona en Windows y en Mac. Está probado con Claude Code; Codex usa las mismas instrucciones y debería funcionar igual, pero todavía no se ha probado a fondo. Si algo falla, avísale a quien te pasó el kit.</p>
+</div>
+<ul class="check">
+<li><b>Una suscripción:</b> Claude (Pro o superior) con la app Claude Desktop, pestaña Code; o ChatGPT (Plus o superior) con la app Codex.</li>
+<li><b>Tu horario en Google Calendar.</b> Si no lo tienes ahí, el asistente lo saca de los programas de los cursos.</li>
+<li><b>Canvas abierto en tu navegador</b>, con la sesión iniciada. Opcional: si tu asistente no puede usar el navegador, bajas tú los PDF a una carpeta y él hace el resto.</li>
+<li><b>Obsidian</b> (gratis, en obsidian.md), solo para el nivel 2.</li>
+<li><b>Python.</b> Si no lo tienes, el asistente te dice cómo instalarlo en un paso.</li>
+</ul>
+</div></section>
+
+<section class="band" id="instalar"><div class="wrap">
+<h2>Instalación: unos 30 a 45 minutos</h2>
+<div class="cols">
+<ol class="steps">
+<li><b>Consigue la carpeta del kit</b> en <a href="https://github.com/juannieto-incae/kit-mba-con-ia">GitHub</a>: botón verde «Code» → «Download ZIP» (no necesitas cuenta). Descomprímela en un lugar fijo, idealmente dentro de OneDrive, Google Drive o iCloud. Ponle el nombre que quieras, por ejemplo <code>MBA</code>: ahí van a vivir tus lecturas, tus planes y tus notas.</li>
+<li><b>Ábrela con tu asistente.</b> Claude: Claude Desktop → pestaña Code → elige la carpeta. Codex: abre la app y abre la carpeta como proyecto.</li>
+<li><b>Escribe la frase de instalación:</b>
+<div class="say"><code id="frase">Instala el sistema</code><button type="button" id="copiar">Copiar</button></div></li>
+</ol>
+<ol class="steps" start="4" style="counter-reset:s 3">
+<li><b>Responde sus preguntas.</b> Son pocas: tus cursos, tu calendario, si quieres que baje las lecturas de Canvas y si usas Obsidian. Cuando pida permiso (crear carpetas, instalar un componente), léelo y acepta si tiene sentido.</li>
+<li><b>Revisa la prueba.</b> Arma el plan de tu próxima semana y la nota de un caso. Dile qué cambiarías («quiero las notas más cortas», «no me pongas lecturas el viernes»).</li>
+<li><b>Si quieres el piloto automático,</b> dile «Programa las tareas».</li>
+</ol>
+</div>
+<p class="tip"><b>Consejo:</b> la primera vez, quédate mirando lo que hace. Así aprendes cómo trabaja y detectas pronto si algo no te sirve.</p>
+</div></section>
+
+<section class="band" id="semana"><div class="wrap">
+<h2>Tu semana con el sistema</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Cuándo</th><th>Qué hace el asistente</th><th>Qué haces tú</th></tr></thead>
+<tbody>
+<tr><td>Sábado en la mañana</td><td>Arma el plan de la semana y baja las lecturas</td><td>Revisar el plan (2 minutos) y bajar a mano los casos que no pudo bajar: te deja el enlace</td></tr>
+<tr><td>Mediodía, domingo a viernes</td><td>Revisa cambios en Canvas y en el calendario</td><td>Nada, salvo que te avise</td></tr>
+<tr><td>Cada noche</td><td>Notas de estudio y la página de mañana</td><td>Leer, usando la nota como guía</td></tr>
+<tr><td>Después de clase</td><td>—</td><td>Escribir tus ideas en «Mis notas», marcar «Hecho» en el plan y repasar las tarjetas</td></tr>
+<tr><td>Domingo</td><td>Revisa que tus notas estén en orden</td><td>Nada</td></tr>
+</tbody></table></div>
+<p><b>¿Cómo sé si todo anduvo bien?</b> Abre <code>estado.md</code>: tiene la última vez que corrió cada tarea y, en «Acción del usuario», lo que necesita de ti (por ejemplo, «Inicia sesión en Canvas»).</p>
+</div></section>
+
+<section class="band" id="frases"><div class="wrap">
+<h2>Frases que puedes decirle</h2>
+<p>No hace falta memorizarlas; le puedes hablar normal. Estas funcionan seguro:</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Dile…</th><th>Y hará…</th></tr></thead>
+<tbody>
+<tr><td>«Prepara la semana»</td><td>El plan de la próxima semana</td></tr>
+<tr><td>«Ordena lo que descargué»</td><td>Acomoda y cuenta los PDF que bajaste a <code>Descargas MBA</code></td></tr>
+<tr><td>«¿Cambió algo en Canvas?»</td><td>La revisión de cambios</td></tr>
+<tr><td>«Pasa a Obsidian lo nuevo»</td><td>Las notas de estudio que falten</td></tr>
+<tr><td>«Arma la página de mañana»</td><td>El diario del próximo día de clases</td></tr>
+<tr><td>«¿Cómo va todo?»</td><td>Un resumen del estado</td></tr>
+<tr><td>«Resalta el PDF de [caso]»</td><td>Resaltado por colores: amarillo para cifras, verde para ideas y decisiones, rosado para pistas de las preguntas del caso</td></tr>
+<tr><td>«Empezó el módulo 2»</td><td>Agrega los cursos nuevos</td></tr>
+<tr><td>«Quiero las notas más cortas»</td><td>Ajusta el formato desde ese momento</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="reglas"><div class="wrap">
+<h2>Reglas del juego</h2>
+<div class="rules">
+<div><b>Nunca borra nada.</b>Lo que sobra va a <code>_Duplicados</code>. Lo que cambias a mano (el plan, «Hecho», tus notas, tus resaltados) manda sobre Canvas.</div>
+<div><b>No toca tus contraseñas.</b>No inicia sesión por ti, no acepta términos y no paga nada. Si Canvas o Harvard piden entrar, te avisa y lo haces tú.</div>
+<div><b>Los PDF son de uso personal.</b>Muchos casos dicen «authorized for use only by» y tu nombre. Para compartir el sistema, comparte el kit, no tu carpeta llena.</div>
+<div><b>La IA se puede equivocar.</b>Las notas son una guía para preparar la discusión, no la respuesta correcta. Verifica en la lectura los datos que importan.</div>
+<div><b>Integridad académica.</b>Úsalo para preparar, entender y repasar. Lo que entregas con nota tiene que ser tuyo: revisa la política de tu escuela.</div>
+</div>
+</div></section>
+
+<section class="band" id="consumo"><div class="wrap cols">
+<h2>Cuánto consume de tu plan</h2>
+<div>
+<p>Cada nota de estudio implica que el asistente lea la lectura completa, así que la tarea de la noche es la que más usa.</p>
+<ul>
+<li>En las tareas automáticas, usa un modelo intermedio (por ejemplo, Sonnet en Claude), no el más caro.</li>
+<li>Si llegas al límite de tu plan, quédate con los niveles 1 y 2 y pide las notas a mano solo para los casos que más te importen.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" id="preguntas"><div class="wrap">
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Y si no uso Obsidian?</summary><p>Quédate en el nivel 1 (orden y plan). Igual ganas mucho tiempo.</p></details>
+<details><summary>¿Y si mi asistente no puede entrar a Canvas?</summary><p>Baja los PDF tú a la carpeta <code>Descargas MBA</code> y dile «ordena lo que descargué». Hace todo lo demás.</p></details>
+<details><summary>¿Funciona con la computadora apagada?</summary><p>No. Las tareas automáticas corren cuando la computadora y la app están abiertas. Si estaban cerradas, corren (o las corres tú) al volver.</p></details>
+<details><summary>¿Puedo cambiar cómo se ven las notas?</summary><p>Sí, pídelo en palabras normales. Para que el cambio quede, dile «guárdalo como preferencia».</p></details>
+<details><summary>¿Y si algo sale mal?</summary><p>Abre <code>estado.md</code> y dile «revisa qué falló en el estado». Como nunca borra nada, siempre se puede arreglar.</p></details>
+<details><summary>¿Puedo usar Claude y Codex a la vez?</summary><p>Sí: los dos leen las mismas instrucciones (<code>AGENTS.md</code>). Solo evita que trabajen al mismo tiempo sobre la misma carpeta.</p></details>
+</div></section>
+
+<section class="band" id="carpeta"><div class="wrap">
+<h2>Para los curiosos: qué hay en la carpeta</h2>
+<p>No necesitas abrir nada de esto. Si quieres cambiar cómo funciona algo, pídeselo al asistente y él edita los archivos.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Archivo o carpeta</th><th>Para qué</th></tr></thead>
+<tbody>
+<tr><td><code>LEEME_PRIMERO</code></td><td>Esta guía, en Markdown y en HTML</td></tr>
+<tr><td><code>AGENTS.md</code></td><td>Las instrucciones para el asistente; Codex lo lee solo</td></tr>
+<tr><td><code>CLAUDE.md</code></td><td>Le dice a Claude que lea <code>AGENTS.md</code></td></tr>
+<tr><td><code>instrucciones/</code></td><td>El paso a paso de cada tarea, para el asistente</td></tr>
+<tr><td><code>prompts/</code></td><td>El texto de cada tarea, por si quieres pegarlo a mano</td></tr>
+<tr><td><code>plantillas/</code></td><td>Plantillas de las notas y del Excel</td></tr>
+<tr><td><code>herramientas/</code></td><td>Programas pequeños que usa el asistente: crear mapas, resaltar PDF, revisar las notas</td></tr>
+<tr><td><code>config_mba.ejemplo.json</code></td><td>Modelo de tu configuración; el asistente lo llena al instalar</td></tr>
+</tbody></table></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">Hecho por un compañero del MBA a partir de su propio sistema. Úsalo, adáptalo y compártelo como kit, sin las lecturas. Código y descarga: <a href="https://github.com/juannieto-incae/kit-mba-con-ia">github.com/juannieto-incae/kit-mba-con-ia</a>.</div></footer>
+
+<script>
+{
+const b=document.getElementById('copiar');
+b.addEventListener('click',async()=>{
+try{await navigator.clipboard.writeText(document.getElementById('frase').textContent);b.textContent='Copiado'}
+catch(e){b.textContent='Selecciónalo y cópialo'}
+setTimeout(()=>{b.textContent='Copiar'},2000);
+});
+}
+</script>
+</body>
+</html>

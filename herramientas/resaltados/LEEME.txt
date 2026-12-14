@@ -1,0 +1,1 @@
+Aquí el agente guarda las specs de resaltado (instrucciones/05_extras.md). Git las ignora.

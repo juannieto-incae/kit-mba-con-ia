@@ -1,0 +1,42 @@
+{
+  "_comentario": "Ejemplo. En la instalación, el agente lo copia como config_mba.json y lo llena con los datos del usuario. Los valores entre < > son ejemplos o espacios por llenar.",
+  "base": "<ruta absoluta de esta carpeta, p. ej. C:\\Users\\<usuario>\\OneDrive\\MBA>",
+  "boveda": "Boveda MBA",
+  "descargas_navegador": "<carpeta donde el navegador guarda las descargas, p. ej. C:\\Users\\<usuario>\\Downloads>",
+  "descargas_mba": "Descargas MBA",
+  "sistema_operativo": "<windows | mac>",
+  "python": "<python | python3>",
+  "agente": "<claude | codex>",
+  "calendario": {
+    "fuente": "<google_conector | ics | manual>",
+    "nombre": "<nombre del calendario de clases, p. ej. el de la promoción>",
+    "id": "<id que devuelve el conector, si aplica>",
+    "zona_horaria": "America/Costa_Rica"
+  },
+  "canvas": {
+    "url": "<https://<escuela>.instructure.com>",
+    "acceso": "<navegador | token | manual>"
+  },
+  "modulo_actual": "Modulo 1",
+  "cursos": [
+    {
+      "nombre": "<nombre completo del curso, tal como en Canvas o el calendario>",
+      "corto": "<nombre corto para la bóveda, p. ej. Creación de Valor>",
+      "abrev": "<abreviatura, p. ej. CV>",
+      "slug": "<nombre corto en minúsculas, sin tildes y con guiones, p. ej. creacion-de-valor>",
+      "canvas_id": "<número del curso en Canvas, si hay acceso>",
+      "carpeta_modulo": "Modulo 1",
+      "notas": "<desfases de numeración de sesiones u otras particularidades>"
+    }
+  ],
+  "preferencias": {
+    "max_paginas_casos_por_noche": 40,
+    "leer_la_noche_anterior": true,
+    "prioridad": "casos primero, notas técnicas si hay tiempo",
+    "omitir_en_plan": ["Preguntas Caso"],
+    "excluir_eventos_que_contengan": ["GRUPO"],
+    "seccion_analisis_de_casos": true,
+    "resaltar_pdf": false,
+    "color_reservado_usuario": "celeste"
+  }
+}

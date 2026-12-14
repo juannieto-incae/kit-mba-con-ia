@@ -1,0 +1,28 @@
+# Este repo es solo el kit. Nada de lo que crea la instalación debe subirse:
+# las lecturas tienen derechos de autor y tus notas y configuración son personales.
+
+# Configuración y estado personal
+config_mba.json
+estado.md
+
+# Lecturas, planes y notas
+Modulo*/
+Descargas MBA/
+Planes semanales/
+Boveda MBA/
+*.pdf
+*.docx
+*.pptx
+*.xlsx
+!plantillas/Plan_Semana_plantilla.xlsx
+
+# Specs de resaltado (traen rutas de tu computadora)
+herramientas/resaltados/*.json
+
+# Temporales
+_tmp/
+__pycache__/
+*.pyc
+.DS_Store
+desktop.ini
+~$*
